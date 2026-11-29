@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FURY ROOM - Powers</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    margin:0;
+    overflow:hidden;
+}
+
+body{
+    background:
+    radial-gradient(circle at center,
+    #24102f 0%,
+    #100817 45%,
+    #030205 100%);
+    color:white;
+    font-family:Arial,sans-serif;
+    touch-action:manipulation;
+}
+
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.shadow{
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:rgba(100,0,150,.12);
+    filter:blur(45px);
+    animation:moveShadow 7s infinite alternate ease-in-out;
+}
+
+.shadow.one{
+    top:5%;
+    left:5%;
+}
+
+.shadow.two{
+    right:0;
+    bottom:5%;
+    animation-delay:2s;
+}
+
+@keyframes moveShadow{
+    from{
+        transform:translate(0,0) scale(1);
+    }
+    to{
+        transform:translate(80px,-40px) scale(1.3);
+    }
+}
+
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#c987ff;
+    border-radius:50%;
+    opacity:.5;
+    animation:float 5s infinite linear;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    30%{
+        opacity:.7;
+    }
+
+    to{
+        transform:translateY(-20px);
+        opacity:0;
+    }
+}
+
+
+/* TITLE */
+
+.title{
+    position:absolute;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:20;
+
+    font-size:18px;
+    letter-spacing:4px;
+    font-weight:bold;
+
+    color:#e9c7ff;
+
+    text-shadow:
+    0 0 8px #9b3cff,
+    0 0 18px #9b3cff;
+}
+
+
+/* GAME */
+
+.game{
+    position:absolute;
+    top:48px;
+    left:0;
+    width:100%;
+    height:calc(100% - 48px);
+}
+
+
+/* CHARACTER AREA */
+
+.characterArea{
+    position:absolute;
+
+    left:50%;
+    top:2%;
+
+    width:240px;
+    height:470px;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    z-index:5;
+}
+
+
+/* CHARACTER */
+
+.character{
+    position:relative;
+
+    width:150px;
+    height:430px;
+
+    transform-origin:center bottom;
+
+    transition:transform .15s ease;
+}
+
+
+/* HEAD */
+
+.head{
+    position:absolute;
+
+    top:15px;
+    left:45px;
+
+    width:60px;
+    height:75px;
+
+    background:
+    linear-gradient(
+        120deg,
+        #f3c9ae,
+        #d99f82
+    );
+
+    border-radius:
+    48% 48% 45% 45%;
+
+    z-index:8;
+
+    box-shadow:
+    inset -5px -5px 10px rgba(0,0,0,.18);
+}
+
+
+/* WIG
+   FIXED INSIDE HEAD */
+
+.hair{
+    position:absolute;
+
+    top:-10px;
+    left:-7px;
+
+    width:74px;
+    height:48px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #080808,
+        #252525,
+        #050505
+    );
+
+    border-radius:
+    55% 55% 35% 35%;
+
+    z-index:20;
+
+    transform:none;
+
+    box-shadow:
+    0 4px 7px rgba(0,0,0,.7);
+}
+
+.hair::before{
+    content:"";
+
+    position:absolute;
+
+    left:-2px;
+    top:22px;
+
+    width:18px;
+    height:50px;
+
+    background:#090909;
+
+    border-radius:
+    0 0 40px 40px;
+}
+
+.hair::after{
+    content:"";
+
+    position:absolute;
+
+    right:-2px;
+    top:22px;
+
+    width:18px;
+    height:50px;
+
+    background:#090909;
+
+    border-radius:
+    0 0 40px 40px;
+}
+
+
+/* EYES */
+
+.eye{
+    position:absolute;
+
+    top:29px;
+
+    width:7px;
+    height:10px;
+
+    background:#111;
+
+    border-radius:50%;
+}
+
+.eye.left{
+    left:17px;
+}
+
+.eye.right{
+    right:17px;
+}
+
+
+/* MOUTH */
+
+.mouth{
+    position:absolute;
+
+    left:22px;
+    top:53px;
+
+    width:17px;
+    height:5px;
+
+    border-bottom:2px solid #411f26;
+
+    border-radius:50%;
+}
+
+
+/* BODY */
+
+.body{
+    position:absolute;
+
+    top:90px;
+    left:38px;
+
+    width:75px;
+    height:125px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #17131b,
+        #302735,
+        #131018
+    );
+
+    border-radius:
+    25px 25px 18px 18px;
+
+    z-index:4;
+
+    box-shadow:
+    inset -8px 0 12px rgba(0,0,0,.3);
+}
+
+
+/* ARMS */
+
+.arm{
+    position:absolute;
+
+    top:95px;
+
+    width:17px;
+    height:115px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #d39b7d,
+        #efc0a5
+    );
+
+    border-radius:20px;
+
+    z-index:3;
+
+    transform-origin:top center;
+}
+
+.arm.left{
+    left:22px;
+    transform:rotate(9deg);
+}
+
+.arm.right{
+    right:22px;
+    transform:rotate(-9deg);
+}
+
+
+/* LEGS */
+
+.leg{
+    position:absolute;
+
+    top:205px;
+
+    width:24px;
+    height:135px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #18151d,
+        #332b36
+    );
+
+    border-radius:15px;
+
+    z-index:2;
+}
+
+.leg.left{
+    left:45px;
+}
+
+.leg.right{
+    right:45px;
+}
+
+
+/* SHOES */
+
+.shoe{
+    position:absolute;
+
+    bottom:-7px;
+
+    width:34px;
+    height:14px;
+
+    background:#090909;
+
+    border-radius:10px 15px 8px 8px;
+}
+
+.leg.left .shoe{
+    left:-7px;
+}
+
+.leg.right .shoe{
+    right:-7px;
+}
+
+
+/* EFFECT LAYER */
+
+#effects{
+    position:fixed;
+    inset:0;
+    z-index:30;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+
+/* BUTTON PANEL */
+
+.panel{
+    position:absolute;
+
+    left:50%;
+    bottom:8px;
+
+    transform:translateX(-50%);
+
+    width:96%;
+    max-width:480px;
+
+    height:112px;
+
+    padding:7px;
+
+    background:rgba(8,4,12,.92);
+
+    border:
+    1px solid rgba(190,90,255,.35);
+
+    border-radius:18px;
+
+    box-shadow:
+    0 0 20px rgba(150,0,255,.25);
+
+    z-index:50;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(5,1fr);
+
+    grid-auto-rows:46px;
+
+    gap:6px;
+
+    overflow-y:auto;
+}
+
+
+/* BUTTON */
+
+.weapon{
+    border:
+    1px solid rgba(220,160,255,.25);
+
+    border-radius:11px;
+
+    background:
+    linear-gradient(
+        145deg,
+        #24152d,
+        #100b14
+    );
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    transition:
+    transform .08s,
+    background .1s;
+
+    user-select:none;
+}
+
+.weapon:active{
+    transform:scale(.82);
+    background:#4d2362;
+}
+
+
+/* PROJECTILE */
+
+.projectile{
+    position:fixed;
+
+    width:48px;
+    height:48px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:34px;
+
+    transition:
+    left .42s cubic-bezier(.15,.8,.2,1),
+    top .42s cubic-bezier(.15,.8,.2,1),
+    transform .42s;
+
+    z-index:40;
+}
+
+
+/* NORMAL HIT */
+
+.hit{
+    animation:characterHit .22s 2;
+}
+
+@keyframes characterHit{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    25%{
+        transform:
+        translateX(-8px)
+        rotate(-2deg);
+    }
+
+    50%{
+        transform:
+        translateX(8px)
+        rotate(2deg);
+    }
+
+    75%{
+        transform:
+        translateX(-5px)
+        rotate(-1deg);
+    }
+
+    100%{
+        transform:translateX(0);
+    }
+}
+
+
+/* FACE REACTION */
+
+.faceTilt{
+    animation:faceTilt .55s ease;
+}
+
+@keyframes faceTilt{
+
+    0%{
+        transform:rotate(0);
+    }
+
+    25%{
+        transform:
+        rotate(-18deg)
+        translateX(-5px);
+    }
+
+    55%{
+        transform:
+        rotate(13deg)
+        translateX(5px);
+    }
+
+    100%{
+        transform:rotate(0);
+    }
+}
+
+
+/* SLIPPER MARK */
+
+.slipperMark{
+    position:fixed;
+
+    width:38px;
+    height:55px;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(120,70,120,.75),
+        rgba(60,40,80,.5)
+    );
+
+    border-radius:
+    45% 45% 35% 35%;
+
+    opacity:.8;
+
+    z-index:45;
+
+    animation:markShow 1.4s forwards;
+}
+
+@keyframes markShow{
+
+    0%{
+        opacity:0;
+        transform:scale(.6);
+    }
+
+    20%{
+        opacity:.85;
+        transform:scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(1.05);
+    }
+}
+
+
+/* IMPACT */
+
+.impact{
+    position:fixed;
+
+    width:50px;
+    height:50px;
+
+    border:
+    5px solid rgba(255,255,255,.9);
+
+    border-radius:50%;
+
+    transform:
+    translate(-50%,-50%)
+    scale(.2);
+
+    animation:impact .35s ease-out forwards;
+}
+
+@keyframes impact{
+
+    to{
+        transform:
+        translate(-50%,-50%)
+        scale(2);
+
+        opacity:0;
+    }
+}
+
+
+/* PILLOW */
+
+.pillowHit{
+    animation:pillowBounce .6s ease;
+}
+
+@keyframes pillowBounce{
+
+    0%{
+        transform:scale(1);
+    }
+
+    30%{
+        transform:
+        scale(1.05,.94)
+        translateX(-8px);
+    }
+
+    60%{
+        transform:
+        scale(.98,1.03)
+        translateX(7px);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+
+/* ROPE */
+
+.ropeWrap{
+    position:fixed;
+
+    width:145px;
+    height:145px;
+
+    border:
+    7px dashed #8d5a2d;
+
+    border-radius:50%;
+
+    transform:
+    translate(-50%,-50%)
+    rotate(8deg);
+
+    z-index:42;
+
+    animation:ropeTight .5s ease;
+}
+
+@keyframes ropeTight{
+
+    0%{
+        transform:
+        translate(-50%,-50%)
+        scale(1.5)
+        rotate(0);
+
+        opacity:.4;
+    }
+
+    100%{
+        transform:
+        translate(-50%,-50%)
+        scale(.8)
+        rotate(8deg);
+
+        opacity:1;
+    }
+}
+
+
+/* CARTOON FALL */
+
+.fall{
+    animation:cartoonFall .8s ease forwards;
+}
+
+@keyframes cartoonFall{
+
+    0%{
+        transform:
+        rotate(0)
+        translateY(0);
+    }
+
+    45%{
+        transform:
+        rotate(15deg)
+        translateY(15px);
+    }
+
+    100%{
+        transform:
+        rotate(82deg)
+        translateY(120px);
+    }
+}
+
+
+/* EGG */
+
+.eggSplat{
+    position:fixed;
+
+    width:100px;
+    height:80px;
+
+    background:
+    radial-gradient(
+        ellipse,
+        #fff9e6 0 42%,
+        #ffd83d 43% 60%,
+        transparent 62%
+    );
+
+    border-radius:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    animation:splat .35s forwards;
+}
+
+@keyframes splat{
+
+    from{
+        transform:
+        translate(-50%,-50%)
+        scale(.3);
+
+        opacity:.3;
+    }
+
+    to{
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+        opacity:.95;
+    }
+}
+
+
+/* TOMATO */
+
+.tomatoSplat{
+    position:fixed;
+
+    width:90px;
+    height:70px;
+
+    background:
+    radial-gradient(
+        circle,
+        #ff4a4a 0 35%,
+        #b91f2b 50%,
+        transparent 70%
+    );
+
+    border-radius:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    animation:tomatoPop .35s forwards;
+}
+
+@keyframes tomatoPop{
+
+    from{
+        transform:
+        translate(-50%,-50%)
+        scale(.2);
+    }
+
+    to{
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+}
+
+
+/* PAINT */
+
+.paintCover{
+    position:fixed;
+
+    width:95px;
+    height:125px;
+
+    border-radius:
+    48% 45% 40% 40%;
+
+    opacity:.65;
+
+    transform:
+    translate(-50%,-50%);
+
+    animation:paintShow .35s ease;
+}
+
+@keyframes paintShow{
+
+    from{
+        transform:
+        translate(-50%,-50%)
+        scale(.2);
+    }
+
+    to{
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+}
+
+
+/* CAKE */
+
+.cakeCream{
+    position:fixed;
+
+    width:65px;
+    height:45px;
+
+    background:
+    radial-gradient(
+        circle,
+        #fff 0 45%,
+        #ffe7d1 70%,
+        transparent 72%
+    );
+
+    border-radius:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    z-index:46;
+
+    animation:creamPop .3s ease;
+}
+
+@keyframes creamPop{
+
+    from{
+        transform:
+        translate(-50%,-50%)
+        scale(.2);
+    }
+
+    to{
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+}
+
+
+/* ICE */
+
+.iceCover{
+    position:fixed;
+
+    width:145px;
+    height:340px;
+
+    border-radius:70px;
+
+    background:
+    linear-gradient(
+        130deg,
+        rgba(150,220,255,.35),
+        rgba(220,250,255,.12),
+        rgba(80,170,255,.3)
+    );
+
+    border:
+    3px solid rgba(180,235,255,.7);
+
+    box-shadow:
+    0 0 25px rgba(100,200,255,.8);
+
+    transform:
+    translate(-50%,-50%);
+
+    animation:iceFreeze .7s forwards;
+}
+
+@keyframes iceFreeze{
+
+    from{
+        transform:
+        translate(-50%,-50%)
+        scale(.7);
+    }
+
+    to{
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+}
+
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+
+    font-size:22px;
+
+    animation:
+    confettiFall 1.5s linear forwards;
+}
+
+@keyframes confettiFall{
+
+    from{
+        transform:
+        translateY(0)
+        rotate(0);
+
+        opacity:1;
+    }
+
+    to{
+        transform:
+        translateY(260px)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+
+/* BUBBLES */
+
+.bubble{
+    position:fixed;
+
+    width:24px;
+    height:24px;
+
+    border:
+    2px solid rgba(255,255,255,.7);
+
+    border-radius:50%;
+
+    animation:
+    bubbleUp 1.4s ease-out forwards;
+}
+
+@keyframes bubbleUp{
+
+    to{
+        transform:
+        translateY(-180px)
+        scale(1.5);
+
+        opacity:0;
+    }
+}
+
+
+/* MESSAGE */
+
+.message{
+    position:fixed;
+
+    top:62px;
+    left:50%;
+
+    transform:
+    translateX(-50%)
+    scale(.8);
+
+    z-index:60;
+
+    font-size:15px;
+    font-weight:bold;
+
+    color:#fff;
+
+    text-shadow:
+    0 0 10px #fff;
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+.message.show{
+    animation:messageShow .7s ease;
+}
+
+@keyframes messageShow{
+
+    0%{
+        opacity:0;
+
+        transform:
+        translateX(-50%)
+        scale(.8);
+    }
+
+    30%{
+        opacity:1;
+
+        transform:
+        translateX(-50%)
+        scale(1.1);
+    }
+
+    100%{
+        opacity:0;
+
+        transform:
+        translateX(-50%)
+        scale(1);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- BACKGROUND -->
+
+<div class="bg">
+
+    <div class="shadow one"></div>
+    <div class="shadow two"></div>
+
+    <div class="particle"
+         style="left:10%;animation-delay:.2s">
+    </div>
+
+    <div class="particle"
+         style="left:30%;animation-delay:1s">
+    </div>
+
+    <div class="particle"
+         style="left:55%;animation-delay:2s">
+    </div>
+
+    <div class="particle"
+         style="left:80%;animation-delay:.5s">
+    </div>
+
+</div>
+
+
+<!-- TITLE -->
+
+<div class="title">
+    FURY ROOM
+</div>
+
+
+<div class="game">
+
+
+<!-- CHARACTER -->
+
+<div class="characterArea">
+
+<div class="character" id="character">
+
+
+<!-- HEAD -->
+
+<div class="head" id="head">
+
+    <!-- WIG LOCKED INSIDE HEAD -->
+
+    <div class="hair"></div>
+
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+
+    <div class="mouth"></div>
+
+</div>
+
+
+<!-- BODY -->
+
+<div class="body"></div>
+
+
+<!-- ARMS -->
+
+<div class="arm left"></div>
+<div class="arm right"></div>
+
+
+<!-- LEGS -->
+
+<div class="leg left">
+    <div class="shoe"></div>
+</div>
+
+<div class="leg right">
+    <div class="shoe"></div>
+</div>
+
+
+</div>
+</div>
+
+
+<!-- EFFECTS -->
+
+<div id="effects"></div>
+
+
+<!-- 20 BUTTONS -->
+
+<div class="panel">
+
+<button class="weapon"
+data-type="hammer">🔨</button>
+
+<button class="weapon"
+data-type="pillow">🛏️</button>
+
+<button class="weapon"
+data-type="sponge">🧽</button>
+
+<button class="weapon"
+data-type="rope">🪢</button>
+
+<button class="weapon"
+data-type="water">💜</button>
+
+<button class="weapon"
+data-type="paint">🎨</button>
+
+<button class="weapon"
+data-type="foam">🫧</button>
+
+<button class="weapon"
+data-type="slipper">👟</button>
+
+<button class="weapon"
+data-type="banana">🍌</button>
+
+<button class="weapon"
+data-type="egg">🥚</button>
+
+<button class="weapon"
+data-type="tomato">🍅</button>
+
+<button class="weapon"
+data-type="glove">🥊</button>
+
+<button class="weapon"
+data-type="broom">🧹</button>
+
+<button class="weapon"
+data-type="balloon">🎈</button>
+
+<button class="weapon"
+data-type="confetti">🎉</button>
+
+<button class="weapon"
+data-type="paper">🧻</button>
+
+<button class="weapon"
+data-type="feather">🪶</button>
+
+<button class="weapon"
+data-type="cake">🍰</button>
+
+<button class="weapon"
+data-type="ice">🧊</button>
+
+<button class="weapon"
+data-type="bubbles">🫧</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* =================================
+   AUDIO START
+================================= */
+
+let audioCtx = null;
+
+
+function startAudio(){
+
+    try{
+
+        if(!audioCtx){
+
+            audioCtx =
+            new(
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+        }
+
+        if(audioCtx.state === "suspended"){
+
+            audioCtx.resume();
+
+        }
+
+    }catch(e){}
+
+}
+
+
+/* =================================
+   HUMAN-LIKE GAME REACTIONS
+================================= */
+
+const reactions = {
+
+    hammer:[
+        "AH!",
+        "HEY!",
+        "WHOA!"
+    ],
+
+    pillow:[
+        "OOF!",
+        "HEY!"
+    ],
+
+    sponge:[
+        "HEY!",
+        "OH!"
+    ],
+
+    rope:[
+        "WHOA!",
+        "HEY!"
+    ],
+
+    water:[
+        "HEY!",
+        "AH!"
+    ],
+
+    paint:[
+        "HEY!",
+        "OH!"
+    ],
+
+    foam:[
+        "WHOA!",
+        "HEY!"
+    ],
+
+    slipper:[
+        "HEY!",
+        "AH!"
+    ],
+
+    banana:[
+        "WHOA!",
+        "HEY!"
+    ],
+
+    egg:[
+        "OH!",
+        "HEY!"
+    ],
+
+    tomato:[
+        "HEY!",
+        "AH!"
+    ],
+
+    glove:[
+        "OOF!",
+        "HEY!"
+    ],
+
+    broom:[
+        "HEY!",
+        "WHOA!"
+    ],
+
+    balloon:[
+        "OH!",
+        "HEY!"
+    ],
+
+    confetti:[
+        "WHOA!",
+        "HEY!"
+    ],
+
+    paper:[
+        "HEY!",
+        "OH!"
+    ],
+
+    feather:[
+        "HA!",
+        "HEY!"
+    ],
+
+    cake:[
+        "HEY!",
+        "OH!"
+    ],
+
+    ice:[
+        "WHOA!",
+        "AH!"
+    ],
+
+    bubbles:[
+        "OH!",
+        "WHOA!"
+    ]
+
+};
+
+
+/* =================================
+   VOICE
+================================= */
+
+function reactionVoice(type){
+
+    if(!("speechSynthesis" in window)){
+        return;
+    }
+
+    try{
+
+        speechSynthesis.cancel();
+
+        let list =
+        reactions[type] ||
+        ["HEY!"];
+
+        let text =
+        list[
+            Math.floor(
+                Math.random()*list.length
+            )
+        ];
+
+        let voice =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+        voice.rate=1.15;
+        voice.pitch=1.08;
+        voice.volume=1;
+
+        speechSynthesis.speak(
+            voice
+        );
+
+    }catch(e){}
+
+}
+
+
+/* =================================
+   IMPACT SOUND
+================================= */
+
+function gameSound(type){
+
+    startAudio();
+
+    if(!audioCtx)
+        return;
+
+    let now =
+    audioCtx.currentTime;
+
+    let osc =
+    audioCtx.createOscillator();
+
+    let gain =
+    audioCtx.createGain();
+
+    let frequency=320;
+
+    if(type==="hammer")
+        frequency=120;
+
+    if(type==="pillow")
+        frequency=180;
+
+    if(type==="sponge")
+        frequency=260;
+
+    if(type==="slipper")
+        frequency=150;
+
+    if(type==="glove")
+        frequency=140;
+
+    if(type==="broom")
+        frequency=170;
+
+    if(type==="egg")
+        frequency=420;
+
+    if(type==="tomato")
+        frequency=250;
+
+    if(type==="balloon")
+        frequency=520;
+
+    if(type==="ice")
+        frequency=700;
+
+
+    osc.type="square";
+
+    osc.frequency.setValueAtTime(
+        frequency,
+        now
+    );
+
+    osc.frequency.exponentialRampToValueAtTime(
+        frequency*.35,
+        now+.16
+    );
+
+
+    gain.gain.setValueAtTime(
+        .0001,
+        now
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .45,
+        now+.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .18,
+        now+.08
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .0001,
+        now+.25
+    );
+
+
+    osc.connect(gain);
+
+    gain.connect(
+        audioCtx.destination
+    );
+
+
+    osc.start(now);
+
+    osc.stop(
+        now+.26
+    );
+
+}
+
+
+/* =================================
+   EMOJI
+================================= */
+
+function getEmoji(type){
+
+    const e={
+
+        hammer:"🔨",
+        pillow:"🛏️",
+        sponge:"🧽",
+        rope:"🪢",
+        water:"💜",
+        paint:"🎨",
+        foam:"🫧",
+        slipper:"👟",
+        banana:"🍌",
+        egg:"🥚",
+        tomato:"🍅",
+        glove:"🥊",
+        broom:"🧹",
+        balloon:"🎈",
+        confetti:"🎉",
+        paper:"🧻",
+        feather:"🪶",
+        cake:"🍰",
+        ice:"🧊",
+        bubbles:"🫧"
+
+    };
+
+    return e[type] || "💥";
+
+}
+
+
+/* =================================
+   BODY TARGET
+================================= *

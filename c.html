@@ -1,0 +1,1035 @@
+<!DOCTYPE html>  <html>  
+<head>  <meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>Create Character</title>  <style>  
+  
+*{  
+    box-sizing:border-box;  
+}  
+  
+body{  
+    margin:0;  
+    padding:20px 15px 40px;  
+    min-height:100vh;  
+  
+    background:  
+        radial-gradient(  
+            circle at 50% 45%,  
+            #220b2e 0%,  
+            #100718 35%,  
+            #050505 72%,  
+            #000000 100%  
+        );  
+  
+    color:white;  
+    font-family:Arial,sans-serif;  
+  
+    position:relative;  
+    overflow-x:hidden;  
+}  
+  
+/* ==============================  
+   DARK PURPLE HORROR BACKGROUND  
+============================== */  
+  
+body::before{  
+    content:"";  
+    position:fixed;  
+    inset:0;  
+  
+    background:  
+        repeating-linear-gradient(  
+            0deg,  
+            transparent 0px,  
+            transparent 5px,  
+            rgba(160,0,255,0.025) 6px  
+        );  
+  
+    pointer-events:none;  
+    z-index:0;  
+}  
+  
+body::after{  
+    content:"";  
+    position:fixed;  
+  
+    width:500px;  
+    height:500px;  
+  
+    left:50%;  
+    top:50%;  
+  
+    transform:translate(-50%,-50%);  
+  
+    background:  
+        radial-gradient(  
+            circle,  
+            rgba(130,0,200,0.13),  
+            transparent 70%  
+        );  
+  
+    filter:blur(25px);  
+  
+    pointer-events:none;  
+    z-index:0;  
+  
+    animation:purpleGlow 4s infinite alternate;  
+}  
+  
+/* ==============================  
+   RUNNING HORROR HOST  
+============================== */  
+  
+.runner{  
+    position:fixed;  
+  
+    left:-180px;  
+    bottom:70px;  
+  
+    width:90px;  
+    height:180px;  
+  
+    opacity:0.18;  
+  
+    z-index:1;  
+  
+    pointer-events:none;  
+  
+    animation:  
+        runHost 9s linear infinite,  
+        fadeHost 9s linear infinite;  
+}  
+  
+/* HEAD */  
+  
+.runner .head{  
+    position:absolute;  
+  
+    width:30px;  
+    height:34px;  
+  
+    left:30px;  
+    top:0;  
+  
+    background:#000;  
+  
+    border-radius:50%;  
+}  
+  
+/* BODY */  
+  
+.runner .body{  
+    position:absolute;  
+  
+    width:40px;  
+    height:75px;  
+  
+    left:25px;  
+    top:32px;  
+  
+    background:#000;  
+  
+    border-radius:18px 18px 8px 8px;  
+}  
+  
+/* LEFT ARM */  
+  
+.runner .arm1{  
+    position:absolute;  
+  
+    width:9px;  
+    height:65px;  
+  
+    left:21px;  
+    top:38px;  
+  
+    background:#000;  
+  
+    transform:rotate(35deg);  
+  
+    transform-origin:top;  
+}  
+  
+/* RIGHT ARM */  
+  
+.runner .arm2{  
+    position:absolute;  
+  
+    width:9px;  
+    height:65px;  
+  
+    left:61px;  
+    top:37px;  
+  
+    background:#000;  
+  
+    transform:rotate(-42deg);  
+  
+    transform-origin:top;  
+  
+    animation:weaponArm .35s infinite alternate;  
+}  
+  
+/* HAMMER */  
+  
+.runner .weapon{  
+    position:absolute;  
+  
+    width:7px;  
+    height:67px;  
+  
+    left:77px;  
+    top:28px;  
+  
+    background:#000;  
+  
+    transform:rotate(-25deg);  
+}  
+  
+/* HAMMER HEAD */  
+  
+.runner .weapon::before{  
+    content:"";  
+  
+    position:absolute;  
+  
+    width:29px;  
+    height:12px;  
+  
+    left:-11px;  
+    top:-4px;  
+  
+    background:#000;  
+  
+    border-radius:3px;  
+}  
+  
+/* LEFT LEG */  
+  
+.runner .leg1{  
+    position:absolute;  
+  
+    width:11px;  
+    height:72px;  
+  
+    left:29px;  
+    top:100px;  
+  
+    background:#000;  
+  
+    transform-origin:top;  
+  
+    animation:leg1 .35s infinite alternate;  
+}  
+  
+/* RIGHT LEG */  
+  
+.runner .leg2{  
+    position:absolute;  
+  
+    width:11px;  
+    height:72px;  
+  
+    left:51px;  
+    top:100px;  
+  
+    background:#000;  
+  
+    transform-origin:top;  
+  
+    animation:leg2 .35s infinite alternate;  
+}  
+  
+/* SECOND SMALL RUNNER */  
+  
+.runner2{  
+    bottom:180px;  
+  
+    transform:scale(.55);  
+  
+    opacity:.07;  
+  
+    animation:  
+        runHost2 13s linear infinite 3s;  
+}  
+  
+/* PURPLE MIST */  
+  
+.mist{  
+    position:fixed;  
+  
+    width:350px;  
+    height:120px;  
+  
+    left:-400px;  
+    bottom:0;  
+  
+    background:  
+        radial-gradient(  
+            ellipse,  
+            rgba(130,0,200,.12),  
+            transparent 70%  
+        );  
+  
+    filter:blur(25px);  
+  
+    z-index:0;  
+  
+    pointer-events:none;  
+  
+    animation:mistMove 12s linear infinite;  
+}  
+  
+/* ==============================  
+   MAIN CONTENT  
+============================== */  
+  
+.container{  
+    max-width:500px;  
+    margin:auto;  
+  
+    position:relative;  
+    z-index:5;  
+}  
+  
+/* HEADING */  
+  
+h1{  
+    text-align:center;  
+  
+    color:#c65cff;  
+  
+    font-size:30px;  
+  
+    margin:10px 0;  
+  
+    text-shadow:  
+        0 0 15px #8b00cc,  
+        0 0 30px #4d006b;  
+}  
+  
+.subtitle{  
+    text-align:center;  
+    color:#aaa;  
+    margin-bottom:20px;  
+}  
+  
+/* ==============================  
+   PREVIEW  
+============================== */  
+  
+.preview{  
+    width:100%;  
+    height:560px;  
+  
+    background:  
+        linear-gradient(  
+            #180b20,  
+            #050505  
+        );  
+  
+    border:2px solid #7200a0;  
+  
+    border-radius:18px;  
+  
+    position:relative;  
+  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+  
+    overflow:hidden;  
+  
+    box-shadow:  
+        0 0 20px rgba(130,0,200,.15);  
+}  
+  
+/* FULL BODY */  
+  
+.character{  
+    width:240px;  
+    height:520px;  
+  
+    position:relative;  
+}  
+  
+/* HEAD */  
+  
+.head{  
+    position:absolute;  
+  
+    top:15px;  
+    left:72px;  
+  
+    width:96px;  
+    height:110px;  
+  
+    background:#d79b78;  
+  
+    border-radius:48% 48% 45% 45%;  
+  
+    z-index:3;  
+}  
+  
+/* HAIR */  
+  
+.hair{  
+    position:absolute;  
+  
+    top:5px;  
+    left:65px;  
+  
+    width:110px;  
+    height:70px;  
+  
+    background:#151515;  
+  
+    border-radius:60px 60px 25px 25px;  
+  
+    z-index:4;  
+}  
+  
+/* EYES */  
+  
+.eye{  
+    position:absolute;  
+  
+    top:62px;  
+  
+    width:13px;  
+    height:8px;  
+  
+    background:#111;  
+  
+    border-radius:50%;  
+  
+    z-index:5;  
+}  
+  
+.eye1{  
+    left:91px;  
+}  
+  
+.eye2{  
+    left:136px;  
+}  
+  
+/* NECK */  
+  
+.neck{  
+    position:absolute;  
+  
+    top:112px;  
+    left:101px;  
+  
+    width:38px;  
+    height:35px;  
+  
+    background:#d79b78;  
+}  
+  
+/* BODY */  
+  
+.body{  
+    position:absolute;  
+  
+    top:140px;  
+    left:57px;  
+  
+    width:126px;  
+    height:190px;  
+  
+    background:  
+        linear-gradient(  
+            #72008f,  
+            #210027  
+        );  
+  
+    border-radius:30px 30px 12px 12px;  
+}  
+  
+/* ARMS */  
+  
+.arm{  
+    position:absolute;  
+  
+    top:145px;  
+  
+    width:38px;  
+    height:160px;  
+  
+    background:#d79b78;  
+  
+    border-radius:25px;  
+}  
+  
+.arm1{  
+    left:25px;  
+    transform:rotate(5deg);  
+}  
+  
+.arm2{  
+    right:25px;  
+    transform:rotate(-5deg);  
+}  
+  
+/* HANDS */  
+  
+.hand{  
+    position:absolute;  
+  
+    top:295px;  
+  
+    width:35px;  
+    height:38px;  
+  
+    background:#d79b78;  
+  
+    border-radius:50%;  
+}  
+  
+.hand1{  
+    left:22px;  
+}  
+  
+.hand2{  
+    right:22px;  
+}  
+  
+/* LEGS */  
+  
+.leg{  
+    position:absolute;  
+  
+    top:320px;  
+  
+    width:55px;  
+    height:155px;  
+  
+    background:#111;  
+  
+    border-radius:10px;  
+}  
+  
+.leg1{  
+    left:60px;  
+}  
+  
+.leg2{  
+    left:125px;  
+}  
+  
+/* SHOES */  
+  
+.shoe{  
+    position:absolute;  
+  
+    top:465px;  
+  
+    width:70px;  
+    height:28px;  
+  
+    background:#000;  
+  
+    border-radius:15px;  
+}  
+  
+.shoe1{  
+    left:48px;  
+}  
+  
+.shoe2{  
+    left:112px;  
+}  
+  
+/* PHOTO */  
+  
+#photo{  
+    display:none;  
+  
+    width:100%;  
+    height:100%;  
+  
+    object-fit:contain;  
+}  
+  
+/* ==============================  
+   BUTTONS  
+============================== */  
+  
+.photo-buttons{  
+    display:flex;  
+    gap:10px;  
+    margin-top:15px;  
+}  
+  
+.photo-button{  
+    flex:1;  
+  
+    padding:14px 5px;  
+  
+    text-align:center;  
+  
+    background:#16001d;  
+  
+    border:1px solid #a100ff;  
+  
+    border-radius:10px;  
+  
+    font-weight:bold;  
+}  
+  
+input[type="file"]{  
+    display:none;  
+}  
+  
+/* ==============================  
+   OPTIONS  
+============================== */  
+  
+.options{  
+    margin-top:20px;  
+  
+    padding:18px;  
+  
+    background:#100016;  
+  
+    border:1px solid #56007a;  
+  
+    border-radius:15px;  
+}  
+  
+.title{  
+    display:block;  
+  
+    color:#c45cff;  
+  
+    font-weight:bold;  
+  
+    margin-bottom:7px;  
+}  
+  
+input[type="text"],  
+select{  
+    width:100%;  
+  
+    padding:12px;  
+  
+    margin-bottom:15px;  
+  
+    background:#090909;  
+  
+    color:white;  
+  
+    border:1px solid #600080;  
+  
+    border-radius:8px;  
+}  
+  
+/* CREATE */  
+  
+.create{  
+    width:100%;  
+  
+    padding:15px;  
+  
+    border:0;  
+  
+    border-radius:10px;  
+  
+    background:#7600a8;  
+  
+    color:white;  
+  
+    font-size:17px;  
+  
+    font-weight:bold;  
+  
+    margin-top:5px;  
+  
+    box-shadow:  
+        0 0 15px rgba(160,0,255,.3);  
+}  
+  
+/* RESULT */  
+  
+#result{  
+    display:none;  
+  
+    margin-top:15px;  
+  
+    padding:15px;  
+  
+    background:#18001f;  
+  
+    border:1px solid #70009a;  
+  
+    border-radius:10px;  
+}  
+  
+/* NEXT */  
+  
+.next{  
+    width:100%;  
+  
+    padding:15px;  
+  
+    margin-top:15px;  
+  
+    background:#21002b;  
+  
+    color:white;  
+  
+    border:1px solid #777;  
+  
+    border-radius:10px;  
+}  
+  
+/* ==============================  
+   ANIMATIONS  
+============================== */  
+  
+@keyframes runHost{  
+  
+    0%{  
+        left:-180px;  
+    }  
+  
+    100%{  
+        left:110%;  
+    }  
+}  
+  
+@keyframes runHost2{  
+  
+    0%{  
+        left:-200px;  
+    }  
+  
+    100%{  
+        left:110%;  
+    }  
+}  
+  
+@keyframes fadeHost{  
+  
+    0%,8%{  
+        opacity:0;  
+    }  
+  
+    20%,70%{  
+        opacity:.18;  
+    }  
+  
+    92%,100%{  
+        opacity:0;  
+    }  
+}  
+  
+@keyframes leg1{  
+  
+    from{  
+        transform:rotate(25deg);  
+    }  
+  
+    to{  
+        transform:rotate(-35deg);  
+    }  
+}  
+  
+@keyframes leg2{  
+  
+    from{  
+        transform:rotate(-35deg);  
+    }  
+  
+    to{  
+        transform:rotate(25deg);  
+    }  
+}  
+  
+@keyframes weaponArm{  
+  
+    from{  
+        transform:rotate(-42deg);  
+    }  
+  
+    to{  
+        transform:rotate(-58deg);  
+    }  
+}  
+  
+@keyframes mistMove{  
+  
+    0%{  
+        left:-400px;  
+    }  
+  
+    100%{  
+        left:110%;  
+    }  
+}  
+  
+@keyframes purpleGlow{  
+  
+    from{  
+        opacity:.45;  
+        transform:translate(-50%,-50%) scale(.9);  
+    }  
+  
+    to{  
+        opacity:1;  
+        transform:translate(-50%,-50%) scale(1.1);  
+    }  
+}  
+  
+</style>  </head>  <body>  <!-- BACKGROUND HOST -->  <div class="runner">  <div class="head"></div>  
+
+<div class="body"></div>  
+
+<div class="arm1"></div>  
+
+<div class="arm2"></div>  
+
+<div class="weapon"></div>  
+
+<div class="leg1"></div>  
+
+<div class="leg2"></div>
+
+</div>  <!-- SECOND BACKGROUND HOST -->  <div class="runner runner2">  <div class="head"></div>  
+
+<div class="body"></div>  
+
+<div class="arm1"></div>  
+
+<div class="arm2"></div>  
+
+<div class="weapon"></div>  
+
+<div class="leg1"></div>  
+
+<div class="leg2"></div>
+
+</div>  <div class="mist"></div>  <div class="container">  <h1>CREATE CHARACTER</h1>  <div class="subtitle">  
+Create your fictional character  
+</div>  <!-- FULL BODY PREVIEW -->  <div class="preview">  <div class="character" id="character">  
+
+    <div class="hair"></div>  
+
+    <div class="head"></div>  
+
+    <div class="eye eye1"></div>  
+    <div class="eye eye2"></div>  
+
+    <div class="neck"></div>  
+
+    <div class="body"></div>  
+
+    <div class="arm arm1"></div>  
+    <div class="arm arm2"></div>  
+
+    <div class="hand hand1"></div>  
+    <div class="hand hand2"></div>  
+
+    <div class="leg leg1"></div>  
+    <div class="leg leg2"></div>  
+
+    <div class="shoe shoe1"></div>  
+    <div class="shoe shoe2"></div>  
+
+</div>  
+
+<img id="photo">
+
+</div>  <!-- GALLERY / CAMERA -->  <div class="photo-buttons">  <label class="photo-button" for="gallery">  
+🖼️ GALLERY  
+</label>  <label class="photo-button" for="camera">  
+📷 CAMERA  
+</label>  </div>  <input  
+type="file"  
+id="gallery"  
+accept="image/*">
+
+<input  
+type="file"  
+id="camera"  
+accept="image/*"  
+capture="environment">
+
+<!-- OPTIONS -->  <div class="options">  <label class="title">CHARACTER NAME</label>
+
+<input  
+type="text"  
+id="name"  
+placeholder="Enter name">
+
+<label class="title">GENDER</label>
+
+<select id="gender">  
+<option>Boy</option>  
+<option>Girl</option>  
+</select>  <label class="title">AGE</label>
+
+<select id="age">  
+<option>Child</option>  
+<option>Teen</option>  
+<option>Adult</option>  
+</select>  <label class="title">HEIGHT</label>
+
+<select id="height">  
+<option>Short</option>  
+<option>Medium</option>  
+<option>Tall</option>  
+<option>Very Tall</option>  
+</select>  <label class="title">HAIR STYLE</label>
+
+<select id="hair">  
+<option>Short</option>  
+<option>Long</option>  
+<option>Curly</option>  
+<option>Spiky</option>  
+<option>Messy</option>  
+</select>  <label class="title">SKIN TONE</label>
+
+<select id="skin">  
+<option>Light</option>  
+<option>Medium</option>  
+<option>Tan</option>  
+<option>Deep</option>  
+</select>  <label class="title">EYE STYLE</label>
+
+<select id="eyes">  
+<option>Natural</option>  
+<option>Sharp</option>  
+<option>Big</option>  
+<option>Serious</option>  
+</select>  <label class="title">OUTFIT</label>
+
+<select id="outfit">  
+<option>Black</option>  
+<option>Red</option>  
+<option>Hoodie</option>  
+<option>Casual</option>  
+<option>Anime Style</option>  
+</select>  <button class="create" onclick="createCharacter()">  
+CREATE CHARACTER  
+</button>  <div id="result"></div>  <button class="next" onclick="goNext()">  
+OK — CONTINUE  
+</button>  </div>  </div>  <script>  
+  
+/* GALLERY */  
+  
+document  
+.getElementById("gallery")  
+.addEventListener("change",showPhoto);  
+  
+  
+/* CAMERA */  
+  
+document  
+.getElementById("camera")  
+.addEventListener("change",showPhoto);  
+  
+  
+/* SHOW PHOTO */  
+  
+function showPhoto(event){  
+  
+    var file=event.target.files[0];  
+  
+    if(!file){  
+        return;  
+    }  
+  
+    var photo=  
+    document.getElementById("photo");  
+  
+    var character=  
+    document.getElementById("character");  
+  
+    photo.src=  
+    URL.createObjectURL(file);  
+  
+    photo.style.display="block";  
+  
+    character.style.display="none";  
+}  
+  
+  
+/* CREATE CHARACTER */  
+  
+function createCharacter(){  
+  
+    var name=  
+    document.getElementById("name").value;  
+  
+    if(name==""){  
+        name="Unnamed Character";  
+    }  
+  
+    var data={  
+        name:name,  
+        gender:document.getElementById("gender").value,  
+        age:document.getElementById("age").value,  
+        height:document.getElementById("height").value,  
+        hair:document.getElementById("hair").value,  
+        skin:document.getElementById("skin").value,  
+        eyes:document.getElementById("eyes").value,  
+        outfit:document.getElementById("outfit").value  
+    };  
+  
+    localStorage.setItem(  
+        "characterData",  
+        JSON.stringify(data)  
+    );  
+  
+    var result=  
+    document.getElementById("result");  
+  
+    result.style.display="block";  
+  
+    result.innerHTML=  
+    "<b>CHARACTER CREATED</b><br><br>"+  
+    "Name: "+data.name+"<br>"+  
+    "Gender: "+data.gender+"<br>"+  
+    "Age: "+data.age+"<br>"+  
+    "Height: "+data.height+"<br>"+  
+    "Hair: "+data.hair+"<br>"+  
+    "Skin: "+data.skin+"<br>"+  
+    "Eyes: "+data.eyes+"<br>"+  
+    "Outfit: "+data.outfit;  
+}  
+  
+  
+/* CONTINUE */  
+  
+function goNext(){  
+  
+    var name=  
+    document.getElementById("name").value;  
+  
+    if(name==""){  
+        name="Unnamed Character";  
+    }  
+  
+    var data={  
+        name:name,  
+        gender:document.getElementById("gender").value,  
+        age:document.getElementById("age").value,  
+        height:document.getElementById("height").value,  
+        hair:document.getElementById("hair").value,  
+        skin:document.getElementById("skin").value,  
+        eyes:document.getElementById("eyes").value,  
+        outfit:document.getElementById("outfit").value  
+    };  
+  
+    localStorage.setItem(  
+        "characterData",  
+        JSON.stringify(data)  
+    );  
+  
+    window.location.href="ready.html";  
+}  
+  
+</script>  </body>  
+</html>  
