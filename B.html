@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+<title>FURY ROOM - Photo Select</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:
+    radial-gradient(circle at center,
+    #241044 0%,
+    #10051d 50%,
+    #050208 100%);
+
+    color:white;
+
+    font-family:Arial, sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.main{
+    width:100%;
+    max-width:480px;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:25px;
+}
+
+.title{
+    font-size:28px;
+    font-weight:900;
+
+    letter-spacing:5px;
+
+    color:#d8a7ff;
+
+    text-shadow:
+    0 0 10px #8d36ff,
+    0 0 25px #6517a8;
+
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    color:#a994b5;
+
+    margin-bottom:35px;
+}
+
+.select-box{
+    width:100%;
+
+    max-width:330px;
+
+    padding:25px 20px;
+
+    border:
+    1px solid
+    rgba(190,100,255,.5);
+
+    border-radius:18px;
+
+    background:
+    rgba(25,10,40,.85);
+
+    box-shadow:
+    0 0 25px
+    rgba(130,40,255,.25);
+
+    text-align:center;
+}
+
+.photo-preview{
+    width:100%;
+    height:220px;
+
+    border-radius:12px;
+
+    background:#08040c;
+
+    border:
+    1px dashed
+    rgba(190,100,255,.5);
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    margin-bottom:20px;
+}
+
+#preview{
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    display:none;
+}
+
+.placeholder{
+    color:#8d7898;
+
+    font-size:11px;
+
+    letter-spacing:1px;
+}
+
+.buttons{
+    display:flex;
+
+    gap:10px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+}
+
+.select-btn{
+    border:1px solid #9145c7;
+
+    background:
+    linear-gradient(
+        145deg,
+        #32164b,
+        #12081d
+    );
+
+    color:white;
+
+    border-radius:10px;
+
+    padding:12px 18px;
+
+    font-size:10px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+}
+
+.select-btn:active{
+    transform:scale(.94);
+}
+
+.next-btn{
+    margin-top:18px;
+
+    width:100%;
+
+    border:0;
+
+    border-radius:10px;
+
+    padding:13px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #6b25a0,
+        #a83cff
+    );
+
+    color:white;
+
+    font-size:11px;
+
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px
+    rgba(160,60,255,.4);
+}
+
+.next-btn:active{
+    transform:scale(.97);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="title">
+        FURY ROOM
+    </div>
+
+    <div class="subtitle">
+        SELECT YOUR PHOTO
+    </div>
+
+    <div class="select-box">
+
+        <div class="photo-preview">
+
+            <div class="placeholder"
+                 id="placeholder">
+                NO PHOTO SELECTED
+            </div>
+
+            <img id="preview"
+                 alt="Photo Preview">
+
+        </div>
+
+        <div class="buttons">
+
+            <label class="select-btn">
+                GALLERY
+
+                <input
+                    type="file"
+                    id="galleryInput"
+                    accept="image/*"
+                    hidden>
+            </label>
+
+            <label class="select-btn">
+                CAMERA
+
+                <input
+                    type="file"
+                    id="cameraInput"
+                    accept="image/*"
+                    capture="environment"
+                    hidden>
+            </label>
+
+        </div>
+
+        <button
+            class="next-btn"
+            onclick="goNext()">
+
+            CONTINUE
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const preview =
+document.getElementById("preview");
+
+const placeholder =
+document.getElementById("placeholder");
+
+
+function loadPhoto(file){
+
+    if(!file){
+        return;
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload =
+    function(event){
+
+        const imageData =
+            event.target.result;
+
+        preview.src =
+            imageData;
+
+        preview.style.display =
+            "block";
+
+        placeholder.style.display =
+            "none";
+
+        /*
+        Save selected photo
+        for the third page.
+        */
+
+        sessionStorage.setItem(
+            "furyPhoto",
+            imageData
+        );
+
+    };
+
+    reader.readAsDataURL(file);
+}
+
+
+document
+.getElementById("galleryInput")
+.addEventListener(
+    "change",
+    function(){
+
+        loadPhoto(
+            this.files[0]
+        );
+
+    }
+);
+
+
+document
+.getElementById("cameraInput")
+.addEventListener(
+    "change",
+    function(){
+
+        loadPhoto(
+            this.files[0]
+        );
+
+    }
+);
+
+
+function goNext(){
+
+    const photo =
+        sessionStorage.getItem(
+            "furyPhoto"
+        );
+
+    if(!photo){
+
+        alert(
+            "First select a photo!"
+        );
+
+        return;
+    }
+
+    /*
+    SECOND PAGE → THIRD PAGE
+    */
+
+    window.location.href =
+        "C.html";
+
+}
+
+</script>
+
+</body>
+</html>
